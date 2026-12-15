@@ -35,6 +35,6 @@ public sealed class IpqsPhoneUtil: IIpqsPhoneUtil
         string escapedNumber = Uri.EscapeDataString(number);
         var url = $"{_baseUrl}{escapedApiKey}/{escapedNumber}?country[]=US";
 
-        return await (await _ipqsClientUtil.Get(cancellationToken)).SendToType<PhoneDetailsDto>(url, _logger, cancellationToken: cancellationToken);
+        return await (await _ipqsClientUtil.Get(cancellationToken)).SendToType(IpqsPhoneJsonContext.Default.PhoneDetailsDto, url, _logger, cancellationToken: cancellationToken);
     }
 }

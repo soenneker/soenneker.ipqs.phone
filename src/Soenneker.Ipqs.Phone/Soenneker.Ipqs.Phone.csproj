@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.924" />
-        <PackageReference Include="Soenneker.Extensions.HttpClient" Version="11.0.4298" />
+        <PackageReference Include="Soenneker.Extensions.HttpClient" Version="11.0.4305" />
         <PackageReference Include="Soenneker.Ipqs.Client" Version="11.0.1742" />
     </ItemGroup>
 </Project>
