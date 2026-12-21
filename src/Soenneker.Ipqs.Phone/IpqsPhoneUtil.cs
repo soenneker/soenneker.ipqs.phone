@@ -31,10 +31,22 @@ public sealed class IpqsPhoneUtil: IIpqsPhoneUtil
 
     public async ValueTask<PhoneDetailsDto?> GetPhoneDetails(string number, CancellationToken cancellationToken = default)
     {
-        string escapedApiKey = Uri.EscapeDataString(_apiKey);
-        string escapedNumber = Uri.EscapeDataString(number);
-        var url = $"{_baseUrl}{escapedApiKey}/{escapedNumber}?country[]=US";
+        string url = BuildUrl(number);
 
         return await (await _ipqsClientUtil.Get(cancellationToken)).SendToType(IpqsPhoneJsonContext.Default.PhoneDetailsDto, url, _logger, cancellationToken: cancellationToken);
+    }
+
+    private string BuildUrl(string number)
+    {
+        ArgumentNullException.ThrowIfNull(number);
+        Span<char> buffer = stackalloc char[256];
+        if (Uri.TryEscapeDataString(_apiKey, buffer, out int keyLength) && keyLength < buffer.Length &&
+            Uri.TryEscapeDataString(number, buffer[(keyLength + 1)..], out int numberLength))
+        {
+            buffer[keyLength] = '/';
+            return string.Concat(_baseUrl, buffer[..(keyLength + 1 + numberLength)], "?country[]=US");
+        }
+
+        return $"{_baseUrl}{Uri.EscapeDataString(_apiKey)}/{Uri.EscapeDataString(number)}?country[]=US";
     }
 }
