@@ -48,6 +48,6 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.927" />
         <PackageReference Include="Soenneker.Extensions.HttpClient" Version="11.0.4324" />
-        <PackageReference Include="Soenneker.Ipqs.Client" Version="11.0.1752" />
+        <PackageReference Include="Soenneker.Ipqs.Client" Version="11.0.1753" />
     </ItemGroup>
 </Project>
